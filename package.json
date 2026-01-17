@@ -1,0 +1,27 @@
+{
+  "name": "wb-analytics",
+  "version": "1.0.0",
+  "description": "Аналитический модуль для селлеров Wildberries",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "bot": "node bot.js",
+    "all": "node server.js & node bot.js"
+  },
+  "keywords": [
+    "wildberries",
+    "analytics",
+    "telegram-mini-app"
+  ],
+  "author": "MarketGen Pro",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "node-cron": "^3.0.3",
+    "telegraf": "^4.16.3"
+  }
+}

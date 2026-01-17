@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketGen Pro — SEO для маркетплейсов</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        
+        /* Gradients */
+        .gradient-bg { background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%); }
+        .gradient-text { background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .glass-card { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); }
+        .card-shadow { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); }
+        .inner-shadow { box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.06); }
+        
+        /* Background pattern */
+        .bg-pattern {
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 40% 20%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, rgba(168, 85, 247, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, rgba(236, 72, 153, 0.1) 0px, transparent 50%),
+                radial-gradient(at 80% 100%, rgba(99, 102, 241, 0.1) 0px, transparent 50%);
+        }
+        
+        /* ===== ANIMATIONS ===== */
+        
+        /* Page load animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Floating animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(10px) rotate(-2deg); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(168, 85, 247, 0.5);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        @keyframes bounce-soft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+        
+        /* Decorative floating orbs */
+        @keyframes orb-float-1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        @keyframes orb-float-2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-30px, 20px) scale(0.9); }
+            66% { transform: translate(20px, -30px) scale(1.1); }
+        }
+        
+        /* Apply animations */
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .animate-fade-in-down {
+            animation: fadeInDown 0.6s ease-out forwards;
+        }
+        
+        .animate-fade-in-left {
+            animation: fadeInLeft 0.6s ease-out forwards;
+        }
+        
+        .animate-fade-in-right {
+            animation: fadeInRight 0.6s ease-out forwards;
+        }
+        
+        .animate-scale-in {
+            animation: scaleIn 0.5s ease-out forwards;
+        }
+        
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .animate-float-reverse {
+            animation: floatReverse 4s ease-in-out infinite;
+        }
+        
+        .animate-pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        .animate-bounce-soft {
+            animation: bounce-soft 2s ease-in-out infinite;
+        }
+        
+        .animate-wiggle {
+            animation: wiggle 0.5s ease-in-out;
+        }
+        
+        .animate-gradient {
+            background-size: 200% 200%;
+            animation: gradient-shift 3s ease infinite;
+        }
+        
+        .animate-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        /* Staggered delays */
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        
+        /* Initially hidden for animation */
+        .animate-on-load {
+            opacity: 0;
+        }
+        
+        /* Header decorative orbs */
+        .orb-1 {
+            animation: orb-float-1 8s ease-in-out infinite;
+        }
+        
+        .orb-2 {
+            animation: orb-float-2 10s ease-in-out infinite;
+        }
+        
+        /* Tabs */
+        .tab-btn {
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: inherit;
+        }
+        .tab-btn:hover::before {
+            transform: scaleX(1);
+        }
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            border-radius: 2px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tab-btn.active::after { width: 100%; }
+        .tab-btn.active { color: #6366f1; }
+        .tab-btn span, .tab-btn svg { position: relative; z-index: 1; }
+        
+        /* Tab icon animation */
+        .tab-btn:hover .tab-icon {
+            animation: bounce-soft 0.5s ease-in-out;
+        }
+        
+        /* Marketplace cards */
+        .mp-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .mp-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(99, 102, 241, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .mp-card:hover::before { opacity: 1; }
+        .mp-card:hover { 
+            transform: translateY(-4px) scale(1.02); 
+            box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.25); 
+        }
+        .mp-card:active {
+            transform: translateY(-2px) scale(1.01);
+        }
+        .mp-card.selected { 
+            border-color: #6366f1; 
+            background: linear-gradient(135deg, #eef2ff 0%, #fdf4ff 100%);
+            animation: pop 0.3s ease-out;
+        }
+        .mp-card .mp-dot {
+            transition: all 0.3s ease;
+        }
+        .mp-card:hover .mp-dot {
+            transform: scale(1.3);
+            box-shadow: 0 0 10px currentColor;
+        }
+        
+        /* Primary button */
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            background-size: 200% 200%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: skewX(-15deg) translateX(-200%);
+            transition: none;
+        }
+        .btn-primary:hover::before { opacity: 1; }
+        .btn-primary:hover::after { 
+            transform: skewX(-15deg) translateX(400%);
+            transition: transform 0.8s ease;
+        }
+        .btn-primary:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.5);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        .btn-primary:active { 
+            transform: translateY(-1px); 
+            animation: none;
+        }
+        .btn-primary span, .btn-primary svg { position: relative; z-index: 1; }
+        
+        /* Button loading state */
+        .btn-primary.loading {
+            pointer-events: none;
+        }
+        .btn-primary.loading .btn-icon {
+            animation: spin 1s linear infinite;
+        }
+        
+        /* Copy button */
+        .copy-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .copy-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(99, 102, 241, 0.1);
+            transform: scale(0);
+            border-radius: inherit;
+            transition: transform 0.3s ease;
+        }
+        .copy-btn:hover::after {
+            transform: scale(1);
+        }
+        .copy-btn:hover { 
+            color: #4f46e5;
+            transform: translateX(3px);
+        }
+        .copy-btn:active { 
+            transform: scale(0.95); 
+        }
+        .copy-btn.copied {
+            color: #10b981;
+            animation: pop 0.3s ease-out;
+        }
+        
+        /* Input fields */
+        .input-field {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid #e5e7eb;
+        }
+        .input-field:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
+            transform: translateY(-2px);
+        }
+        .input-field:hover:not(:focus) {
+            border-color: #c4b5fd;
+        }
+        
+        /* Loader */
+        .loader {
+            width: 22px;
+            height: 22px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        /* Dots loader */
+        .dots-loader {
+            display: flex;
+            gap: 4px;
+        }
+        .dots-loader span {
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            border-radius: 50%;
+            animation: bounce-soft 1.4s ease-in-out infinite;
+        }
+        .dots-loader span:nth-child(2) { animation-delay: 0.2s; }
+        .dots-loader span:nth-child(3) { animation-delay: 0.4s; }
+        
+        /* Pulse animation for generating state */
+        .pulse-dot {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        /* Output cards */
+        .output-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .output-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.2);
+        }
+        
+        /* Tags */
+        .tag {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.4s ease-out forwards;
+            opacity: 0;
+        }
+        .tag:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+        
+        /* Review type cards */
+        .review-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .review-card:hover { 
+            transform: translateY(-4px) scale(1.02); 
+        }
+        .review-card.negative.selected {
+            border-color: #f87171;
+            background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%);
+            animation: pop 0.3s ease-out;
+        }
+        .review-card.positive.selected {
+            border-color: #4ade80;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            animation: pop 0.3s ease-out;
+        }
+        .review-card .emoji {
+            transition: all 0.3s ease;
+        }
+        .review-card:hover .emoji {
+            transform: scale(1.2);
+        }
+        
+        /* Notification */
+        .notification {
+            animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        .notification.hide {
+            animation: fadeOutDown 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        @keyframes fadeOutDown {
+            to {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+        
+        /* Typing effect for output */
+        .typing-effect {
+            overflow: hidden;
+            border-right: 2px solid #a855f7;
+            animation: blink 0.7s step-end infinite;
+        }
+        
+        /* Success checkmark animation */
+        .success-check {
+            animation: scaleIn 0.3s ease-out, wiggle 0.5s ease-in-out 0.3s;
+        }
+        
+        /* Section transition */
+        .section-transition {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        
+        /* Ripple effect for buttons */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            animation: ripple 0.6s ease-out;
+            pointer-events: none;
+        }
+        
+        /* Glow effect on focus for cards */
+        .glow-on-hover {
+            transition: box-shadow 0.4s ease;
+        }
+        .glow-on-hover:hover {
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.2), 0 25px 50px -12px rgba(0,0,0,0.15);
+        }
+        
+        /* Parallax-like effect for cards */
+        .parallax-card {
+            transition: transform 0.3s ease-out;
+        }
+        
+        /* Header badge float animation */
+        .header-badge {
+            animation: float 3s ease-in-out infinite;
+        }
+        .header-badge:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .header-badge:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        /* Confetti particles */
+        .confetti-particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        /* Logo pulse */
+        .logo-container {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        /* Smooth reveal for content */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Input label animation */
+        .input-group label {
+            transition: all 0.3s ease;
+        }
+        .input-group:focus-within label {
+            color: #6366f1;
+            transform: translateX(5px);
+        }
+        
+        /* Footer wave effect */
+        .footer-wave {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100'%3E%3Cpath fill='%23111827' d='M0,50 C360,100 1080,0 1440,50 L1440,100 L0,100 Z'/%3E%3C/svg%3E") no-repeat center;
+            background-size: cover;
+        }
+        
+        /* Responsive */
+        @media (max-width: 640px) {
+            .marketplace-grid { grid-template-columns: 1fr; }
+            .review-grid { flex-direction: column; }
+        }
+    </style>
+</head>
+<body class="bg-pattern min-h-screen">
+    <!-- Decorative floating orbs -->
+    <div class="fixed top-20 left-10 w-64 h-64 bg-gradient-to-br from-indigo-400/20 to-purple-400/20 rounded-full blur-3xl orb-1 pointer-events-none"></div>
+    <div class="fixed bottom-20 right-10 w-80 h-80 bg-gradient-to-br from-pink-400/20 to-purple-400/20 rounded-full blur-3xl orb-2 pointer-events-none"></div>
+
+    <!-- Header -->
+    <header class="gradient-bg text-white py-5 sm:py-8 relative overflow-hidden animate-gradient">
+        <!-- Decorative circles -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 orb-1"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2 orb-2"></div>
+        <div class="absolute top-1/2 left-1/3 w-32 h-32 bg-white/5 rounded-full animate-float"></div>
+        
+        <div class="container mx-auto px-4 relative">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4 animate-on-load animate-fade-in-left">
+                    <div class="logo-container w-12 h-12 sm:w-14 sm:h-14 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm animate-float">
+                        <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">MarketGen Pro</h1>
+                        <p class="text-white/70 text-sm sm:text-base font-medium">ИИ-эксперт по SEO для маркетплейсов</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 animate-on-load animate-fade-in-right">
+                    <span class="header-badge px-3 py-1.5 bg-white/15 backdrop-blur-sm rounded-full text-sm font-medium flex items-center gap-1.5 hover:bg-white/25 transition-all cursor-default">
+                        <span class="w-2 h-2 bg-purple-300 rounded-full animate-pulse"></span> Wildberries
+                    </span>
+                    <span class="header-badge px-3 py-1.5 bg-white/15 backdrop-blur-sm rounded-full text-sm font-medium flex items-center gap-1.5 hover:bg-white/25 transition-all cursor-default">
+                        <span class="w-2 h-2 bg-blue-300 rounded-full animate-pulse"></span> Ozon
+                    </span>
+                    <span class="header-badge px-3 py-1.5 bg-white/15 backdrop-blur-sm rounded-full text-sm font-medium flex items-center gap-1.5 hover:bg-white/25 transition-all cursor-default">
+                        <span class="w-2 h-2 bg-yellow-300 rounded-full animate-pulse"></span> Я.Маркет
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6 sm:py-10">
+        <!-- Tabs -->
+        <div class="flex justify-center mb-8 animate-on-load animate-fade-in-down delay-200">
+            <div class="inline-flex bg-white rounded-2xl p-1.5 shadow-lg gap-1">
+                <button onclick="switchTab('card')" id="tab-card" class="tab-btn active px-5 sm:px-8 py-3 rounded-xl font-semibold text-sm sm:text-base flex items-center gap-2">
+                    <span class="tab-icon text-lg">📦</span>
+                    <span class="hidden sm:inline">Карточка товара</span>
+                    <span class="sm:hidden">Карточка</span>
+                </button>
+                <button onclick="switchTab('review')" id="tab-review" class="tab-btn px-5 sm:px-8 py-3 rounded-xl font-semibold text-sm sm:text-base text-gray-500 flex items-center gap-2">
+                    <span class="tab-icon text-lg">💬</span>
+                    <span class="hidden sm:inline">Ответы на отзывы</span>
+                    <span class="sm:hidden">Отзывы</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Card Generator Section -->
+        <div id="section-card" class="grid lg:grid-cols-2 gap-6 sm:gap-8">
+            <!-- Input Form -->
+            <div class="glass-card rounded-3xl p-5 sm:p-8 card-shadow glow-on-hover animate-on-load animate-fade-in-left delay-300">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white animate-bounce-soft">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800">Данные о товаре</h2>
+                        <p class="text-sm text-gray-500">Заполните информацию для генерации</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="input-group">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Тип товара <span class="text-pink-500">*</span></label>
+                        <input type="text" id="productType" placeholder="Например: Кроссовки, Платье, Чайник" 
+                            class="input-field w-full px-4 py-3 rounded-xl bg-gray-50 focus:bg-white outline-none text-sm sm:text-base">
+                    </div>
+                    
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Бренд <span class="text-pink-500">*</span></label>
+                            <input type="text" id="brand" placeholder="Nike, Zara, Xiaomi" 
+                                class="input-field w-full px-4 py-3 rounded-xl bg-gray-50 focus:bg-white outline-none text-sm sm:text-base">
+                        </div>
+                        <div class="input-group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Модель / Артикул</label>
+                            <input type="text" id="model" placeholder="Air Max 90" 
+                                class="input-field w-full px-4 py-3 rounded-xl bg-gray-50 focus:bg-white outline-none text-sm sm:text-base">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Характеристики <span class="text-pink-500">*</span></label>
+                        <textarea id="features" rows="3" placeholder="Материал, размер, цвет, особенности..." 
+                            class="input-field w-full px-4 py-3 rounded-xl bg-gray-50 focus:bg-white outline-none text-sm sm:text-base resize-none"></textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Целевая аудитория</label>
+                        <input type="text" id="audience" placeholder="Для кого товар? (женщины 25-40, спортсмены...)" 
+                            class="input-field w-full px-4 py-3 rounded-xl bg-gray-50 focus:bg-white outline-none text-sm sm:text-base">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">Маркетплейс</label>
+                        <div class="marketplace-grid grid sm:grid-cols-3 gap-3">
+                            <label class="mp-card selected flex items-center gap-3 px-4 py-3.5 border-2 border-indigo-500 rounded-xl cursor-pointer bg-gradient-to-br from-indigo-50 to-purple-50">
+                                <input type="radio" name="marketplace" value="wb" checked class="hidden">
+                                <span class="mp-dot w-3 h-3 rounded-full bg-purple-500"></span>
+                                <span class="font-semibold text-gray-700">Wildberries</span>
+                            </label>
+                            <label class="mp-card flex items-center gap-3 px-4 py-3.5 border-2 border-gray-200 rounded-xl cursor-pointer bg-white">
+                                <input type="radio" name="marketplace" value="ozon" class="hidden">
+                                <span class="mp-dot w-3 h-3 rounded-full bg-blue-500"></span>
+                                <span class="font-semibold text-gray-700">Ozon</span>
+                            </label>
+                            <label class="mp-card flex items-center gap-3 px-4 py-3.5 border-2 border-gray-200 rounded-xl cursor-pointer bg-white">
+                                <input type="radio" name="marketplace" value="ym" class="hidden">
+                                <span class="mp-dot w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="font-semibold text-gray-700">Я.Маркет</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button onclick="generateCard(event)" id="generateCardBtn"
+                        class="btn-primary w-full py-4 text-white font-bold rounded-xl flex items-center justify-center gap-3 mt-2">
+                        <svg class="btn-icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        <span>Сгенерировать с ИИ</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Output -->
+            <div class="space-y-5">
+                <!-- Title Output -->
+                <div class="output-card glass-card rounded-3xl p-5 sm:p-6 card-shadow glow-on-hover animate-on-load animate-fade-in-right delay-400">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">📌</span>
+                            <h3 class="font-bold text-gray-800">SEO-заголовок</h3>
+                        </div>
+                        <button onclick="copyText('titleOutput', this)" class="copy-btn px-3 py-1.5 rounded-lg text-indigo-600 font-medium text-sm flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            <span class="copy-text">Копировать</span>
+                        </button>
+                    </div>
+                    <div id="titleOutput" class="p-4 bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 rounded-xl text-gray-800 min-h-[60px] inner-shadow">
+                        <span class="text-gray-400 italic text-sm">Здесь появится оптимизированный заголовок...</span>
+                    </div>
+                </div>
+
+                <!-- Description Output -->
+                <div class="output-card glass-card rounded-3xl p-5 sm:p-6 card-shadow glow-on-hover animate-on-load animate-fade-in-right delay-500">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">📝</span>
+                            <h3 class="font-bold text-gray-800">Описание товара</h3>
+                        </div>
+                        <button onclick="copyText('descOutput', this)" class="copy-btn px-3 py-1.5 rounded-lg text-indigo-600 font-medium text-sm flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            <span class="copy-text">Копировать</span>
+                        </button>
+                    </div>
+                    <div id="descOutput" class="p-4 bg-gray-50 rounded-xl text-gray-700 min-h-[200px] whitespace-pre-line text-sm sm:text-base inner-shadow leading-relaxed">
+                        <span class="text-gray-400 italic text-sm">Здесь появится продающее описание...</span>
+                    </div>
+                </div>
+
+                <!-- SEO Tags -->
+                <div class="output-card glass-card rounded-3xl p-5 sm:p-6 card-shadow glow-on-hover animate-on-load animate-fade-in-right delay-600">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">🏷️</span>
+                            <h3 class="font-bold text-gray-800">LSI-ключи для тегов</h3>
+                        </div>
+                        <button onclick="copyText('tagsOutput', this)" class="copy-btn px-3 py-1.5 rounded-lg text-indigo-600 font-medium text-sm flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            <span class="copy-text">Копировать</span>
+                        </button>
+                    </div>
+                    <div id="tagsOutput" class="flex flex-wrap gap-2 min-h-[60px]">
+                        <span class="text-gray-400 italic text-sm">Здесь появятся SEO-теги...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Response Section -->
+        <div id="section-review" class="hidden">
+            <div class="grid lg:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Input -->
+                <div class="glass-card rounded-3xl p-5 sm:p-8 card-shadow glow-on-hover section-transition">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white animate-bounce-soft">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-800">Ответ на отзыв</h2>
+                            <p class="text-sm text-gray-500">Профессиональный ответ покупателю</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Тип отзыва</label>
+                            <div class="review-grid flex sm:flex-row gap-3">
+                                <label class="review-card negative selected flex-1 flex items-center justify-center gap-2 px-4 py-4 border-2 border-red-300 rounded-xl cursor-pointer bg-gradient-to-br from-red-50 to-rose-50">
+                                    <input type="radio" name="reviewType" value="negative" checked class="hidden">
+                                    <span class="emoji text-2xl">😟</span>
+                                    <span class="font-semibold text-gray-700">Негативный</span>
+                                </label>
+                                <label class="review-card positive flex-1 flex items-center justify-center gap-2 px-4 py-4 border-2 border-gray-200 rounded-xl cursor-pointer bg-white">
+                                    <input type="radio" name="reviewType" value="positive" class="hidden">
+                                    <span class="emoji text-2xl">😊</span>
+                                    <span class="font-semibold text-gray-700">Позитивный</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="input-group">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Имя покупателя</label>
+                                <input type="text" id="customerName" placeholder="Имя клиента" 
+                                    class="input-field w-full px-4 py-3 rounded-xl bg-gray-50 focus:bg-white outline-none">
+                            </div>
+                            <div class="input-group">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Ваш бренд</label>
+                                <input type="text" id="reviewBrand" placeholder="Название магазина" 
+                                    class="input-field w-full px-4 py-3 rounded-xl bg-gray-50 focus:bg-white outline-none">
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Название товара</label>
+                            <input type="text" id="reviewProduct" placeholder="О каком товаре отзыв?" 
+                                class="input-field w-full px-4 py-3 rounded-xl bg-gray-50 focus:bg-white outline-none">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Текст отзыва <span class="text-pink-500">*</span></label>
+                            <textarea id="reviewText" rows="4" placeholder="Вставьте текст отзыва покупателя..." 
+                                class="input-field w-full px-4 py-3 rounded-xl bg-gray-50 focus:bg-white outline-none resize-none"></textarea>
+                        </div>
+                        
+                        <button onclick="generateReview(event)" id="generateReviewBtn"
+                            class="btn-primary w-full py-4 text-white font-bold rounded-xl flex items-center justify-center gap-3 mt-2">
+                            <svg class="btn-icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                            </svg>
+                            <span>Сгенерировать ответ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Output -->
+                <div class="space-y-5 section-transition">
+                    <div class="output-card glass-card rounded-3xl p-5 sm:p-6 card-shadow glow-on-hover">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">💬</span>
+                                <h3 class="font-bold text-gray-800">Готовый ответ</h3>
+                            </div>
+                            <button onclick="copyText('reviewOutput', this)" class="copy-btn px-3 py-1.5 rounded-lg text-indigo-600 font-medium text-sm flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                                <span class="copy-text">Копировать</span>
+                            </button>
+                        </div>
+                        <div id="reviewOutput" class="p-4 bg-gray-50 rounded-xl text-gray-700 min-h-[300px] whitespace-pre-line inner-shadow leading-relaxed">
+                            <span class="text-gray-400 italic text-sm">Здесь появится профессиональный ответ на отзыв...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-2xl p-4 sm:p-5 border border-amber-200 bg-gradient-to-r from-amber-50 to-yellow-50 glow-on-hover">
+                        <div class="flex gap-3">
+                            <span class="text-2xl animate-bounce-soft">💡</span>
+                            <div>
+                                <p class="font-semibold text-amber-800 mb-1">Совет эксперта</p>
+                                <p class="text-sm text-amber-700">Отвечайте на отзывы в течение 24 часов — это повышает рейтинг магазина и лояльность покупателей.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-12 relative overflow-hidden">
+        <div class="footer-wave"></div>
+        
+        <div class="container mx-auto px-4 relative">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 animate-float">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-bold">MarketGen Pro</p>
+                        <p class="text-xs text-gray-400">ИИ-эксперт по SEO</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 text-sm text-gray-400">
+                    <span class="hover:text-white transition-colors cursor-default">Wildberries</span>
+                    <span class="w-1 h-1 bg-gray-600 rounded-full"></span>
+                    <span class="hover:text-white transition-colors cursor-default">Ozon</span>
+                    <span class="w-1 h-1 bg-gray-600 rounded-full"></span>
+                    <span class="hover:text-white transition-colors cursor-default">Яндекс Маркет</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const API_KEY = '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';
+        const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+        const MODEL = 'tngtech/deepseek-r1t-chimera:free';
+
+        // Trigger animations on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.animate-on-load');
+            animatedElements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                }, 100);
+            });
+        });
+
+        // Create ripple effect on button click
+        function createRipple(event, element) {
+            const button = element || event.currentTarget;
+            const ripple = document.createElement('span');
+            const rect = button.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+            
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.add('ripple');
+            
+            button.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#6366f1', '#a855f7', '#ec4899', '#f59e0b', '#10b981'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-particle';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '100vh';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.animation = `confetti ${1 + Math.random()}s ease-out forwards`;
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 2000);
+            }
+        }
+
+        // Tab switching with animation
+        function switchTab(tab) {
+            const cardSection = document.getElementById('section-card');
+            const reviewSection = document.getElementById('section-review');
+            const tabCard = document.getElementById('tab-card');
+            const tabReview = document.getElementById('tab-review');
+            
+            // Add exit animation
+            const activeSection = tab === 'card' ? reviewSection : cardSection;
+            const inactiveSection = tab === 'card' ? cardSection : reviewSection;
+            
+            activeSection.style.opacity = '0';
+            activeSection.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                cardSection.classList.toggle('hidden', tab !== 'card');
+                reviewSection.classList.toggle('hidden', tab !== 'review');
+                
+                // Add enter animation
+                inactiveSection.style.opacity = '1';
+                inactiveSection.style.transform = 'translateY(0)';
+                inactiveSection.style.transition = 'all 0.5s ease-out';
+            }, 200);
+            
+            tabCard.classList.toggle('active', tab === 'card');
+            tabReview.classList.toggle('active', tab === 'review');
+            tabCard.classList.toggle('text-gray-500', tab !== 'card');
+            tabReview.classList.toggle('text-gray-500', tab !== 'review');
+        }
+
+        // API call function
+        async function callAI(prompt) {
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${API_KEY}`,
+                        'Content-Type': 'application/json',
+                        'HTTP-Referer': window.location.href,
+                        'X-Title': 'MarketGen Pro'
+                    },
+                    body: JSON.stringify({
+                        model: MODEL,
+                        messages: [
+                            {
+                                role: 'system',
+                                content: `Ты — профессиональный эксперт по маркетплейсам Wildberries, Ozon и Яндекс Маркет с 10-летним опытом. Твоя специализация: SEO-оптимизация карточек товаров и работа с репутацией. Отвечай только на русском языке. Не используй markdown разметку, звёздочки и решётки.`
+                            },
+                            {
+                                role: 'user',
+                                content: prompt
+                            }
+                        ],
+                        temperature: 0.7,
+                        max_tokens: 2500
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status}`);
+                }
+
+                const data = await response.json();
+                let content = data.choices[0].message.content;
+                
+                // Remove <think> tags and their content if present
+                content = content.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+                
+                return content;
+            } catch (error) {
+                console.error('API Error:', error);
+                throw error;
+            }
+        }
+
+        // Generate product card with animations
+        async function generateCard(event) {
+            if (event) createRipple(event, document.getElementById('generateCardBtn'));
+            
+            const type = document.getElementById('productType').value.trim();
+            const brand = document.getElementById('brand').value.trim();
+            const model = document.getElementById('model').value.trim();
+            const features = document.getElementById('features').value.trim();
+            const audience = document.getElementById('audience').value.trim();
+            const marketplace = document.querySelector('input[name="marketplace"]:checked').value;
+
+            if (!type || !brand || !features) {
+                showNotification('Заполните обязательные поля: тип товара, бренд и характеристики', 'error');
+                // Shake animation for empty fields
+                if (!type) document.getElementById('productType').style.animation = 'shake 0.5s ease';
+                if (!brand) document.getElementById('brand').style.animation = 'shake 0.5s ease';
+                if (!features) document.getElementById('features').style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    document.getElementById('productType').style.animation = '';
+                    document.getElementById('brand').style.animation = '';
+                    document.getElementById('features').style.animation = '';
+                }, 500);
+                return;
+            }
+
+            const mpName = { wb: 'Wildberries', ozon: 'Ozon', ym: 'Яндекс Маркет' }[marketplace];
+            const btn = document.getElementById('generateCardBtn');
+            
+            // Show loading with animation
+            btn.disabled = true;
+            btn.classList.add('loading');
+            btn.innerHTML = '<span class="loader"></span><span>Генерация...</span>';
+            
+            // Animated loading states
+            document.getElementById('titleOutput').innerHTML = `
+                <div class="flex items-center gap-3">
+                    <div class="dots-loader"><span></span><span></span><span></span></div>
+                    <span class="text-indigo-600">Генерирую SEO-заголовок...</span>
+                </div>`;
+            document.getElementById('descOutput').innerHTML = `
+                <div class="flex items-center gap-3">
+                    <div class="dots-loader"><span></span><span></span><span></span></div>
+                    <span class="text-indigo-600">Создаю продающее описание...</span>
+                </div>`;
+            document.getElementById('tagsOutput').innerHTML = `
+                <div class="flex items-center gap-3">
+                    <div class="dots-loader"><span></span><span></span><span></span></div>
+                    <span class="text-indigo-600">Подбираю LSI-ключи...</span>
+                </div>`;
+
+            try {
+                const prompt = `Создай SEO-оптимизированную карточку товара для маркетплейса ${mpName}.
+
+Данные о товаре:
+- Тип товара: ${type}
+- Бренд: ${brand}
+- Модель/Артикул: ${model || 'не указано'}
+- Характеристики: ${features}
+- Целевая аудитория: ${audience || 'широкая аудитория'}
+
+Сгенерируй ответ СТРОГО в следующем формате (используй именно эти разделители):
+
+===ЗАГОЛОВОК===
+[SEO-заголовок по формуле: Тип товара + Бренд + Главная характеристика + Модель. Максимум ключевых слов без переспама. Длина до 100 символов]
+
+===ОПИСАНИЕ===
+[Продающее описание со структурой:
+1. Эмоциональное вступление (боль клиента, вопрос)
+2. Характеристики товара (списком с эмодзи)
+3. Для кого подходит / варианты использования
+4. Преимущества бренда
+5. Призыв к действию
+Используй эмодзи, структурируй текст. Длина 1000-1500 символов. НЕ используй звёздочки и markdown.]
+
+===ТЕГИ===
+[15 LSI-ключевых слов через запятую для SEO-тегов]`;
+
+                const result = await callAI(prompt);
+                
+                // Parse response
+                const titleMatch = result.match(/===ЗАГОЛОВОК===\s*([\s\S]*?)(?=\s*===ОПИСАНИЕ===)/);
+                const descMatch = result.match(/===ОПИСАНИЕ===\s*([\s\S]*?)(?=\s*===ТЕГИ===)/);
+                const tagsMatch = result.match(/===ТЕГИ===\s*([\s\S]*?)$/);
+
+                if (titleMatch) {
+                    const titleEl = document.getElementById('titleOutput');
+                    titleEl.innerHTML = `<strong class="text-gray-800">${titleMatch[1].trim()}</strong>`;
+                    titleEl.style.animation = 'fadeInUp 0.5s ease-out';
+                }
+
+                if (descMatch) {
+                    const descEl = document.getElementById('descOutput');
+                    descEl.textContent = descMatch[1].trim();
+                    descEl.style.animation = 'fadeInUp 0.5s ease-out 0.2s both';
+                }
+
+                if (tagsMatch) {
+                    const tags = tagsMatch[1].trim().split(',').map(t => t.trim()).filter(t => t);
+                    const tagsEl = document.getElementById('tagsOutput');
+                    tagsEl.innerHTML = tags.map((tag, index) => 
+                        `<span class="tag px-3 py-1.5 bg-gradient-to-r from-indigo-100 to-purple-100 text-indigo-700 rounded-full text-sm font-medium cursor-default" style="animation-delay: ${index * 0.05}s">${tag}</span>`
+                    ).join('');
+                }
+                
+                showNotification('Карточка успешно сгенерирована! ✨', 'success');
+                createConfetti();
+
+            } catch (error) {
+                document.getElementById('titleOutput').innerHTML = '<span class="text-red-500">❌ Ошибка генерации. Попробуйте снова.</span>';
+                document.getElementById('descOutput').innerHTML = '<span class="text-red-500">❌ Ошибка: ' + error.message + '</span>';
+                document.getElementById('tagsOutput').innerHTML = '';
+                showNotification('Ошибка при генерации', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('loading');
+                btn.innerHTML = `<svg class="btn-icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg><span>Сгенерировать с ИИ</span>`;
+            }
+        }
+
+        // Generate review response with animations
+        async function generateReview(event) {
+            if (event) createRipple(event, document.getElementById('generateReviewBtn'));
+            
+            const type = document.querySelector('input[name="reviewType"]:checked').value;
+            const name = document.getElementById('customerName').value.trim() || 'Уважаемый покупатель';
+            const product = document.getElementById('reviewProduct').value.trim() || 'товар';
+            const review = document.getElementById('reviewText').value.trim();
+            const brand = document.getElementById('reviewBrand').value.trim() || 'нашего магазина';
+
+            if (!review) {
+                showNotification('Введите текст отзыва', 'error');
+                document.getElementById('reviewText').style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    document.getElementById('reviewText').style.animation = '';
+                }, 500);
+                return;
+            }
+
+            const btn = document.getElementById('generateReviewBtn');
+            
+            // Show loading
+            btn.disabled = true;
+            btn.classList.add('loading');
+            btn.innerHTML = '<span class="loader"></span><span>Генерация...</span>';
+            document.getElementById('reviewOutput').innerHTML = `
+                <div class="flex items-center gap-3">
+                    <div class="dots-loader"><span></span><span></span><span></span></div>
+                    <span class="text-indigo-600">Генерирую профессиональный ответ...</span>
+                </div>`;
+
+            try {
+                const reviewTypeName = type === 'negative' ? 'НЕГАТИВНЫЙ' : 'ПОЗИТИВНЫЙ';
+                
+                const prompt = `Напиши профессиональный ответ продавца на ${reviewTypeName} отзыв покупателя на маркетплейсе.
+
+Имя покупателя: ${name}
+Товар: ${product}
+Бренд/Магазин: ${brand}
+Текст отзыва: "${review}"
+
+Требования к ответу:
+${type === 'negative' ? `- Начни с вежливого приветствия по имени
+- Извинись за доставленные неудобства
+- Прояви понимание и эмпатию к проблеме клиента
+- Предложи конкретное решение (возврат, обмен, скидка на следующую покупку)
+- Попроси связаться в личных сообщениях для решения вопроса
+- Заверь, что информация передана в отдел качества
+- Заверши на позитивной ноте` : 
+`- Начни с благодарности за отзыв и покупку
+- Вырази радость, что товар понравился
+- Подчеркни, что мнение клиента важно
+- Порекомендуй другие товары бренда или новинки
+- Пригласи следить за акциями
+- Пожелай хорошего дня и пригласи за новыми покупками`}
+
+Ответ должен быть:
+- Длиной 150-250 слов
+- Профессиональным, но дружелюбным
+- Без markdown разметки (никаких звёздочек, решёток)
+- С подписью "С уважением, Команда ${brand}"`;
+
+                const result = await callAI(prompt);
+                const reviewEl = document.getElementById('reviewOutput');
+                reviewEl.textContent = result.trim();
+                reviewEl.style.animation = 'fadeInUp 0.5s ease-out';
+                
+                showNotification('Ответ успешно сгенерирован! 💬', 'success');
+                createConfetti();
+
+            } catch (error) {
+                document.getElementById('reviewOutput').innerHTML = '<span class="text-red-500">❌ Ошибка генерации: ' + error.message + '</span>';
+                showNotification('Ошибка при генерации', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('loading');
+                btn.innerHTML = `<svg class="btn-icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg><span>Сгенерировать ответ</span>`;
+            }
+        }
+
+        // Notification function with animation
+        function showNotification(message, type) {
+            // Remove existing notifications
+            document.querySelectorAll('.notification').forEach(n => n.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `notification fixed bottom-4 right-4 px-5 py-3 rounded-xl shadow-2xl z-50 flex items-center gap-2 font-medium text-white ${type === 'success' ? 'bg-gradient-to-r from-green-500 to-emerald-500' : 'bg-gradient-to-r from-red-500 to-rose-500'}`;
+            notification.innerHTML = `
+                <span class="text-xl ${type === 'success' ? 'success-check' : ''}">${type === 'success' ? '✅' : '⚠️'}</span>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('hide');
+                setTimeout(() => notification.remove(), 400);
+            }, 3000);
+        }
+
+        // Copy text function with animation
+        function copyText(elementId, button) {
+            const element = document.getElementById(elementId);
+            const text = element.innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                // Update button state with animation
+                if (button) {
+                    const copyTextSpan = button.querySelector('.copy-text');
+                    const originalText = copyTextSpan.textContent;
+                    button.classList.add('copied');
+                    copyTextSpan.textContent = 'Скопировано!';
+                    
+                    setTimeout(() => {
+                        button.classList.remove('copied');
+                        copyTextSpan.textContent = originalText;
+                    }, 2000);
+                }
+                showNotification('Текст скопирован!', 'success');
+            }).catch(err => {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showNotification('Текст скопирован!', 'success');
+            });
+        }
+
+        // Marketplace radio button styling with animation
+        document.querySelectorAll('input[name="marketplace"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.mp-card').forEach(card => {
+                    card.classList.remove('selected', 'border-indigo-500');
+                    card.classList.add('border-gray-200', 'bg-white');
+                });
+                this.closest('label').classList.add('selected', 'border-indigo-500');
+                this.closest('label').classList.remove('border-gray-200', 'bg-white');
+            });
+        });
+
+        // Review type radio button styling with animation
+        document.querySelectorAll('input[name="reviewType"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.review-card').forEach(card => {
+                    card.classList.remove('selected');
+                    if (card.classList.contains('negative')) {
+                        card.classList.remove('border-red-300');
+                        card.classList.add('border-gray-200', 'bg-white');
+                    } else {
+                        card.classList.remove('border-green-300');
+                        card.classList.add('border-gray-200', 'bg-white');
+                    }
+                });
+                
+                const label = this.closest('label');
+                label.classList.add('selected');
+                label.classList.remove('border-gray-200', 'bg-white');
+                
+                if (this.value === 'negative') {
+                    label.classList.add('border-red-300');
+                } else {
+                    label.classList.add('border-green-300');
+                }
+            });
+        });
+
+        // Add parallax effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.parallax-card');
+            const x = (e.clientX / window.innerWidth - 0.5) * 10;
+            const y = (e.clientY / window.innerHeight - 0.5) * 10;
+            
+            cards.forEach(card => {
+                card.style.transform = `perspective(1000px) rotateY(${x * 0.5}deg) rotateX(${-y * 0.5}deg)`;
+            });
+        });
+
+        // Intersection Observer for reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
